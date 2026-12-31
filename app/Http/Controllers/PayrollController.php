@@ -58,7 +58,7 @@ class PayrollController extends Controller
         );
 
         // Jalankan pengecekan anomali otomatis
-        $anomalies = $detector->validatePayroll($payroll);
+        $anomalies = $detector->detectAnomalies($payroll);
 
         if (count($anomalies) > 0) {
             return redirect()->back()->with('warning', 'Anomali terdeteksi! Perbaiki data sebelum mengunci.');
