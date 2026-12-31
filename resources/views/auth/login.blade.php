@@ -23,6 +23,7 @@
         .baris{display:flex;justify-content:space-between;align-items:center}
         .baris a{color:var(--hijau);text-decoration:none;font-weight:500}
         .alert-error{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;padding:10px 14px;border-radius:8px;font-weight:500}
+        .alert-success{background:#dcfce7;color:#166534;border:1px solid #86efac;padding:10px 14px;border-radius:8px;font-weight:500}
         @media(max-width:700px){#login{grid-template-columns:1fr}.brand{padding:36px 24px}}
     </style>
 </head>
@@ -45,6 +46,10 @@
                 <div class="alert-error">{{ session('error') }}</div>
             @endif
 
+            @if(session('success'))
+                <div class="alert-success">{{ session('success') }}</div>
+            @endif
+
             <label>NIK
                 <input type="text" name="nik" placeholder="Masukkan NIK (contoh: ADM001)" required autofocus>
             </label>
@@ -57,7 +62,7 @@
                 <span style="display:flex;align-items:center;gap:6px">
                     <input type="checkbox" style="width:auto"> Ingat saya
                 </span>
-                <a href="#">Lupa kata sandi?</a>
+                <a href="{{ route('password.forgot') }}">Lupa kata sandi?</a>
             </div>
 
             <button type="submit">Masuk</button>
