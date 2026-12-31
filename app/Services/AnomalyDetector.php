@@ -60,5 +60,6 @@ class AnomalyDetector
                 'is_resolved' => false,
             ]);
         }
+        return $anomalies;
     }
 }
