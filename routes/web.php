@@ -8,6 +8,8 @@ use App\Http\Controllers\PayslipController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\LeaveController;
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\AuthController;
+
 use App\Models\Employee;
 use App\Models\Payroll;
 use App\Models\Attendance;
@@ -22,6 +24,10 @@ Route::get('/', function () {
 Route::get('/login', function () {
     return view('auth.login');
 });
+
+// Lupa Sandi
+Route::get('/forgot-password', [AuthController::class, 'showForgotForm'])->name('password.forgot');
+Route::post('/forgot-password', [AuthController::class, 'resetPassword'])->name('password.reset.direct');
 
 Route::post('/login', function (Request $request) {
     $nik = strtoupper(trim($request->input('nik')));
